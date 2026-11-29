@@ -35,3 +35,35 @@ export const getProducts=async ()=>{
     }
 
 }
+export const getSearchedProducts=async (searchedText)=>{
+    try {
+        const resp=await axios.get(baseUrl+`search/${searchedText}`)
+        return resp.data
+    } catch (error) {
+        console.log(error);
+        
+    }
+
+}
+export const getCart=async ()=>{
+    try {
+        const resp=await axios.get(baseUrl+`cart`)
+        return resp.data
+    } catch (error) {
+        console.log(error);
+        
+    }
+
+}
+
+export const addToCart=async (productId,qty)=>{
+    const newCartItem={productId,qty}
+    try {
+        const resp=await axios.post(baseUrl+`cart`,newCartItem)
+        return resp.data
+    } catch (error) {
+        console.log(error);
+        
+    }
+
+}
