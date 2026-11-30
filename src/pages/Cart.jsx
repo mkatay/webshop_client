@@ -67,10 +67,10 @@ useEffect(() => {
 
     <div className="mx-auto mt-8 max-w-2xl md:mt-12">
       <div className="bg-white shadow">
-        <div className="px-4 py-6 sm:px-8 sm:py-10">
+{cartItems && cartItems.length>0 && <div className="px-4 py-6 sm:px-8 sm:py-10">
           <div className="flow-root">
             <ul className="-my-8">
-{cartItems && cartItems.map(obj=>
+              {cartItems && cartItems.map(obj=>
               <li key={obj.id} className="flex flex-col space-y-3 py-6 text-left sm:flex-row sm:space-x-5 sm:space-y-0">
                 <div className="shrink-0">
                   <img className="h-24 w-24 max-w-full rounded-lg object-cover" src={obj.thumbnail}/>
@@ -99,9 +99,7 @@ useEffect(() => {
                   </div>                
                 </div>
               </li>
-)}
-              
-             
+              )}             
             </ul>
           </div>
 
@@ -122,12 +120,14 @@ useEffect(() => {
                 Megrendelés <GrLinkNext/>
             </button>
           </div>
-          {message && (
+          
+        </div>
+     }
+        {message && (
           <p className={error ? 'text-error' : 'text-success'}>
             {message}
           </p>
         )}
-        </div>
       </div>
     </div>
   </div>
