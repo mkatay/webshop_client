@@ -31,3 +31,5 @@
 - Termékek törlése a kosárból.
 - A kosár tartalmának közös állapotkezelése a Context API segítségével.
 - Kommunikáció a frontend és a backend között REST API-n keresztül.
+
+![alt text](image.png)
