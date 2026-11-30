@@ -1,8 +1,31 @@
 import React from "react";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { useState } from "react";
+import { addToCart } from "../utils";
 
 export const ProductCard = ({id,brand,title,price,rating,thumbnail,description,categ_name,filtered}) => {
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState(false)
+  const { refreshCart } = useContext(CartContext)
 
   const handleError=(e)=>e.target.src="noImage.jpg"
+
+ const handleAddToCart = async () => {
+    try {
+      const data = await addToCart(id, 1)
+      setMessage(data.msg)
+      setError(false)
+      // Frissítjük a Contextben tárolt kosarat
+      refreshCart()
+    } catch (error) {
+      setMessage(
+        error.response?.data?.msg || 'Hiba történt a hozzáadáskor!'
+      )
+      setError(true)
+    }
+  }  
+ 
   return (
     <div className="card bg-base-100 w-62 h-100 shadow-sm">
       <figure>
@@ -18,8 +41,14 @@ export const ProductCard = ({id,brand,title,price,rating,thumbnail,description,c
         </div>
      
         <div className="card-actions justify-end">
-          <button className="btn btn-primary">Kosárba</button>
+          <button  onClick={handleAddToCart} className="btn btn-primary">Kosárba</button>
         </div>
+
+        {message && (
+          <p className={error ? 'text-error' : 'text-success'}>
+            {message}
+          </p>
+        )}
       </div>
     </div>
   );

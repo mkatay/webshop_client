@@ -1,8 +1,11 @@
 import React from 'react'
 import { NavLink } from 'react-router'
 import { FiShoppingCart } from "react-icons/fi";
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
 
 export const Header = () => {
+  const {cartCount}=useContext(CartContext)
 
   const navLinkClass = ({ isActive }) =>`btn ${isActive ? "bg-fuchsia-100" : "" }`
   const navLinkIconClass = ({ isActive }) =>`btn btn-circle ${isActive ? "bg-fuchsia-100" : "" }`
@@ -23,7 +26,12 @@ export const Header = () => {
           <NavLink to="/products" className={navLinkClass}>Termékek</NavLink>
 
           <NavLink to="/cart"  className= {navLinkIconClass}>
-            <FiShoppingCart/>
+            <div className="indicator">
+              <span className="indicator-item badge badge-secondary badge-sm">
+                {cartCount}
+              </span>
+              <FiShoppingCart size={22} />
+            </div>
           </NavLink>
         </div>
 
